@@ -1,5 +1,7 @@
 # Next Pro Vista (NPV) Token
 
+[![Tests](https://github.com/rucryptowhale/Next-Pro-Vista-Token/actions/workflows/test.yml/badge.svg)](https://github.com/rucryptowhale/Next-Pro-Vista-Token/actions/workflows/test.yml)
+
 **Utility Type**: Non-monetary community token  
 **Blockchain**: Ethereum (ERC-20 UUPS Proxy)  
 **Max Total Supply**: 381,654,729 NPV (Fixed, Immutable)  
@@ -40,3 +42,19 @@
 // SPDX-License-Identifier: MIT
 // Compatible with OpenZeppelin Contracts ^5.0.0
 pragma solidity ^0.8.22;
+```
+
+## Tests
+
+13 Foundry tests cover mint/supply, transfers, approve/transferFrom, permit (EIP-2612),
+votes/delegation, initialization protection and UUPS upgrade authorization.
+CI runs them automatically on every push to `main` (see the badge above).
+
+Run locally:
+
+```bash
+forge install foundry-rs/forge-std
+forge install OpenZeppelin/openzeppelin-contracts-upgradeable@v5.2.0
+forge install OpenZeppelin/openzeppelin-contracts@v5.2.0
+forge test
+```
